@@ -145,6 +145,7 @@ jobs:
               echo "::error::boot.img ($BOOT_SIZE bytes) exceeds 32 MB boot_a partition limit!"
               exit 1
             fi
+            python3 -c 'import struct,sys; d=open(sys.argv[1],"rb").read(2048); hv=struct.unpack_from("<I",d,40)[0]; hs,ds,da=struct.unpack_from("<IIQ",d,1644); print(f"boot.img header: v{hv}, hdr_sz={hs}, dtb_sz={ds}, dtb_addr=0x{da:x}"); sys.exit(0 if (hv==2 and ds>0 and da>0) else 1)' "$OUT_DIR/boot.img"
             cp "$OUT_DIR/boot.img" "$ART_DIR/"
           fi
 

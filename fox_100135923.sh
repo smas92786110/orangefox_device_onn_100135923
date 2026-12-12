@@ -17,13 +17,15 @@ export OF_DISABLE_MIUI_SPECIFIC_FEATURES=1
 export OF_PATCH_AVB20=1
 export OF_NO_RELOAD_AFTER_DECRYPTION=1
 
-# Display Geometry (800x1280, 180 dpi, no notch)
-export OF_SCREEN_H=1280
-export OF_STATUS_H=48
+# Display Geometry (800x1280 physical, 180 dpi, no notch)
+# OrangeFox UI uses a 1080-wide logical canvas and scales to the 800x1280 framebuffer;
+# 1920 ensures all menus, keyboards, and dialogs fit cleanly without vertical clipping.
+export OF_SCREEN_H=1920
+export OF_STATUS_H=64
 export OF_STATUS_INDENT_LEFT=16
 export OF_STATUS_INDENT_RIGHT=16
 export OF_CLOCK_POS=1
-export OF_ALLOW_DISABLE_NAVBAR=0
+export OF_ALLOW_DISABLE_NAVBAR=1
 export OF_FLASHLIGHT_ENABLE=0
 export OF_HIDE_NOTCH=0
 
@@ -33,4 +35,4 @@ export FOX_ENABLE_APP_MANAGER=0
 export FOX_USE_SPECIFIC_MAGISK_ZIP=""
 export FOX_BUGGED_AOSP_ARB_WORKAROUND="1546300800"
 export OF_MAINTAINER="onn-100135923-port"
-export FOX_BUILD_TYPE="Unofficial-Stage1"
+export FOX_BUILD_TYPE="Unofficial-Stage1b"

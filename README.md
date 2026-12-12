@@ -15,8 +15,10 @@ Unofficial Stage-1 OrangeFox Recovery (`fox_12.1`) device tree and GitHub Action
 3. Keep defaults (`ORANGEFOX_BRANCH: 12.1`, `BUILD_TARGET: adbd bootimage`) and start the run.
 4. Download the `OrangeFox-onn-100135923-12.1` artifact (`boot.img`, `OrangeFox-*.zip`, `SHA256SUMS.txt`).
 
-## Safe Testing (Non-Destructive First)
+## Flashing & Testing
+MediaTek LK (`lk_a`) on the onn. `100135923` does **not** support `fastboot boot` (triggers `lk_crash` even on stock `boot_a.bin`). Always back up your current `boot_a` first, then flash directly and reboot to recovery:
 ```powershell
-fastboot boot boot.img
+fastboot flash boot_a boot.img
+fastboot reboot recovery
 ```
-> **Note**: Because this is a Boot-as-Recovery device, permanently flashing OrangeFox replaces `boot_a`. If you use **APatch**, re-patch the OrangeFox `boot.img` with APatch before flashing to `boot_a` so both root and OrangeFox stay intact.
+> **Note**: Because this is a Boot-as-Recovery device, flashing OrangeFox replaces `boot_a`. If you use **APatch**, keep a backup of your APatch-patched `boot_a` (or re-patch the OrangeFox `boot.img` with APatch before flashing to `boot_a`) so both root and OrangeFox stay intact.
