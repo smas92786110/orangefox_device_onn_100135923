@@ -114,14 +114,18 @@ jobs:
           ls -la "$TARGET_DIR" "$TARGET_DIR/prebuilt"
 
       - name: Build OrangeFox Recovery
+        shell: bash {0}
         run: |
-          set -e
           FOX_DIR="/mnt/orangefox/fox_${{ inputs.ORANGEFOX_BRANCH }}"
-          cd "$FOX_DIR"
+          cd "$FOX_DIR" || exit 1
+          echo "=== Sourcing build/envsetup.sh ==="
           source build/envsetup.sh
+          echo "=== Sourcing device/onn/100135923/fox_100135923.sh ==="
           source device/onn/100135923/fox_100135923.sh
-          lunch twrp_100135923-eng
-          mka -j$(nproc --all) ${{ inputs.BUILD_TARGET }}
+          echo "=== Running lunch twrp_100135923-eng ==="
+          lunch twrp_100135923-eng || exit 1
+          echo "=== Running mka -j$(nproc --all) ${{ inputs.BUILD_TARGET }} ==="
+          mka -j"$(nproc --all)" ${{ inputs.BUILD_TARGET }} || exit 1
 
       - name: Verify Boot Image Size & Collect Outputs
         run: |
