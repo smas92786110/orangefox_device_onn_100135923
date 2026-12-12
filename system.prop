@@ -1,0 +1,7 @@
+# Recovery system properties for onn 100135923 (t302aa)
+ro.adb.secure=0
+ro.secure=0
+ro.debuggable=1
+ro.sf.lcd_density=180
+persist.sys.usb.config=mtp,adb
+ro.boot.dynamic_partitions=true

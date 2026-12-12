@@ -1,0 +1,23 @@
+#
+# Android fstab v2 for Walmart onn. 8" Tablet 2024 (100135923 / t302aa)
+# Derived directly from stock boot_a.bin (note: /metadata -> md_udc!)
+#
+
+system          /system                 ext4    ro                                                      wait,slotselect,logical,first_stage_mount
+system_ext      /system_ext             ext4    ro                                                      wait,slotselect,logical,first_stage_mount
+vendor          /vendor                 ext4    ro                                                      wait,slotselect,logical,first_stage_mount
+product         /product                ext4    ro                                                      wait,slotselect,logical,first_stage_mount
+
+/dev/block/by-name/md_udc       /metadata               ext4    noatime,nosuid,nodev,discard                                    wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata     /data                   ext4    noatime,nosuid,nodev,noauto_da_alloc,errors=panic,inlinecrypt   wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=block,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+
+/dev/block/by-name/protect1     /mnt/vendor/protect_f   ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc        wait,check,formattable
+/dev/block/by-name/protect2     /mnt/vendor/protect_s   ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc        wait,check,formattable
+/dev/block/by-name/nvdata       /mnt/vendor/nvdata      ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc        wait,check,formattable
+/dev/block/by-name/nvcfg        /mnt/vendor/nvcfg       ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc        wait,check,formattable
+/dev/block/by-name/persist      /mnt/vendor/persist     ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc        wait,check,formattable
+
+/dev/block/by-name/boot         /boot                   emmc    defaults                                                        first_stage_mount,nofail,slotselect
+/dev/block/by-name/misc         /misc                   emmc    defaults                                                        defaults
+/dev/block/by-name/para         /para                   emmc    defaults                                                        defaults
+/dev/block/by-name/frp          /persistent             emmc    defaults                                                        defaults
